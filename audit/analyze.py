@@ -8,7 +8,6 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 FRAME_PATH = ROOT / "audit" / "frame.csv"
 RATINGS_PATH = ROOT / "audit" / "ratings.csv"
@@ -144,7 +143,7 @@ def write_outputs(
         r"\begin{table}[t]",
         r"\centering",
         r"\small",
-        r"\caption{Evidence documented by the twelve sampled benchmark families}\label{tab:audit-profile}",
+        r"\caption{Primary ratings for the twelve sampled benchmark families}\label{tab:audit-profile}",
         r"\begin{tabular}{@{}lrrrr@{}}",
         r"\toprule",
         r"Criterion & Yes & Partial & No & Not found \\",
@@ -162,7 +161,13 @@ def write_outputs(
             r"\bottomrule",
             r"\end{tabular}",
             r"\begin{minipage}{0.96\linewidth}",
-            r"\footnotesize\emph{Note:} Each row is a separate evidentiary requirement, not a component of a quality score. ``Not found'' means that the evidence was not recovered from the primary paper, official data page, or evaluation documentation reviewed for this audit; it does not establish that the activity never occurred. The audit is a probability sample from the bounded frame described in the text, but with twelve families and one coder the counts are illustrative rather than population estimates.",
+            r"\footnotesize\emph{Note:} These are the original judgments. See the discussion "
+            r"of MRPC and MuLD for qualifications to the metric row. ``Not found'' means that "
+            r"the evidence was not recovered from the primary paper, official data page, or "
+            r"evaluation documentation reviewed for this audit; it does not establish that the "
+            r"activity never occurred. The audit is a probability sample from the bounded "
+            r"frame described in the text, but with twelve families and one coder the counts "
+            r"are illustrative rather than population estimates.",
             r"\end{minipage}",
             r"\end{table}",
         ]

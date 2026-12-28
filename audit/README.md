@@ -35,6 +35,11 @@ was removed before outcome coding because its linked paper evaluated IMDB and
 SRAA and did not identify a Twitter dataset or protocol. The next low-activity
 family in the frozen draw order, RTE, replaced it.
 
+To reproduce the stored ranks, start in frame order and include entry 38
+in the provisional low group. Use a single Python `random.Random(20260817)`
+instance to shuffle high, low, then middle. Drop entry 38 and renumber the
+low group. Its first five provisional entries are 96, 56, 9, 38, and 55.
+
 The resulting sample has twelve benchmark families. Inclusion probabilities
 and inverse-probability weights are recorded in `frame.csv`. Because the sample
 is small and coding is currently by one reviewer, the manuscript reports an
@@ -80,6 +85,37 @@ reader could not recover it from the reviewed record.
 | `duplicates` | Are duplicates, related entities, or train--test dependence examined or controlled? |
 
 The criteria are reported separately. They are not added into a quality score.
+
+## Reading the original ratings
+
+The ratings preserve the single reviewer's judgments. Corrections to evidence
+notes do not constitute an independent recoding. In particular, the six
+partial and six `not_found` metric ratings do not count explicit reasons.
+
+For a sensitivity check, count a rationale when a source explicitly links the
+choice of measure to intended use, class distribution, or error costs. Count a
+reason for only one component or subtask as partial. A metric name or a class
+distribution alone supplies no rationale. Under this reading:
+
+- [GLUE, Section 3.2](https://arxiv.org/pdf/1804.07461#page=3) explains why
+  MRPC reports accuracy and F1 given its class imbalance. The original
+  `not_found` rating cites the earlier corpus paper.
+- [ADE, Results](https://doi.org/10.1186/2041-1480-3-15) explains which
+  class to score. Whether that also explains the choice of F-score is a
+  separate judgment. [LoT-insts, Section 4](https://arxiv.org/pdf/2302.09509)
+  explains its open-set curve but calls the closed-set metrics standard.
+- [MuLD, p. 6](https://aclanthology.org/2022.lrec-1.392.pdf#page=6)
+  names F1. The BANKING77 and CLAUDETTE notes give context without an
+  explicit reason for the measure. The cited ThreatGram101 paper describes
+  class balance but the source check did not recover weighted F1 there.
+
+Applying that rule to the recorded evidence plus GLUE gives one full, two
+partial and nine missing rationales. Counting ADE as full gives two, one
+and nine. Neither calculation replaces independent coding. For source
+coverage, the [ThreatGram101 paper](https://kamalravi.com/assets/pdf/2024_SIMBig.pdf#page=10)
+gives a threshold in replies and describes the channels. Its original
+full rating should also be revisited because the cited description does
+not identify an evaluation split.
 
 ## Files
 
